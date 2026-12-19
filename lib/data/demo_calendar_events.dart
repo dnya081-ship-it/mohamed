@@ -1,0 +1,135 @@
+import 'package:usermanager/models/calendar_event.dart';
+
+/// Demo schedule anchored to [anchor] (typically DateTime.now()).
+List<CalendarEvent> demoCalendarEvents([DateTime? anchor]) {
+  final now = anchor ?? DateTime.now();
+  final today = DateTime(now.year, now.month, now.day);
+
+  DateTime at(int dayOffset, int hour, [int minute = 0]) =>
+      today.add(Duration(days: dayOffset)).add(
+            Duration(hours: hour, minutes: minute),
+          );
+
+  return [
+    CalendarEvent(
+      id: 'ce1',
+      title: 'Sprint planning sync',
+      start: at(0, 9, 30),
+      end: at(0, 10, 30),
+      employeeName: 'Sarah Jenkins',
+      department: 'IT',
+      status: CalendarItemStatus.meeting,
+      kind: CalendarEventKind.meeting,
+    ),
+    CalendarEvent(
+      id: 'ce2',
+      title: 'Review announcement cards',
+      start: at(0, 11, 0),
+      end: at(0, 12, 30),
+      employeeName: 'Sarah Jenkins',
+      department: 'IT',
+      status: CalendarItemStatus.inProgress,
+      kind: CalendarEventKind.task,
+    ),
+    CalendarEvent(
+      id: 'ce3',
+      title: 'API contract walkthrough',
+      start: at(0, 14, 0),
+      end: at(0, 15, 0),
+      employeeName: 'Omar Hassan',
+      department: 'Engineering',
+      status: CalendarItemStatus.accepted,
+      kind: CalendarEventKind.task,
+    ),
+    CalendarEvent(
+      id: 'ce4',
+      title: 'Client check-in',
+      start: at(0, 16, 0),
+      end: at(0, 16, 45),
+      employeeName: 'Lina Farouk',
+      department: 'Operations',
+      status: CalendarItemStatus.meeting,
+      kind: CalendarEventKind.appointment,
+    ),
+    CalendarEvent(
+      id: 'ce5',
+      title: 'Fix overdue KPI report',
+      start: at(-1, 10, 0),
+      end: at(-1, 12, 0),
+      employeeName: 'Omar Hassan',
+      department: 'Engineering',
+      status: CalendarItemStatus.delayed,
+      kind: CalendarEventKind.task,
+    ),
+    CalendarEvent(
+      id: 'ce6',
+      title: 'Design system polish',
+      start: at(1, 9, 0),
+      end: at(1, 11, 30),
+      employeeName: 'Sarah Jenkins',
+      department: 'IT',
+      status: CalendarItemStatus.neu,
+      kind: CalendarEventKind.task,
+    ),
+    CalendarEvent(
+      id: 'ce7',
+      title: 'Department standup',
+      start: at(1, 13, 0),
+      end: at(1, 13, 30),
+      employeeName: 'Lina Farouk',
+      department: 'Operations',
+      status: CalendarItemStatus.meeting,
+      kind: CalendarEventKind.meeting,
+    ),
+    CalendarEvent(
+      id: 'ce8',
+      title: 'Ship release notes',
+      start: at(2, 15, 0),
+      end: at(2, 17, 0),
+      employeeName: 'Omar Hassan',
+      department: 'Engineering',
+      status: CalendarItemStatus.completed,
+      kind: CalendarEventKind.task,
+    ),
+    CalendarEvent(
+      id: 'ce9',
+      title: 'Blocked: vendor access',
+      start: at(3, 10, 0),
+      end: at(3, 11, 0),
+      employeeName: 'Sarah Jenkins',
+      department: 'IT',
+      status: CalendarItemStatus.blocked,
+      kind: CalendarEventKind.task,
+    ),
+    CalendarEvent(
+      id: 'ce10',
+      title: 'HR onboarding brief',
+      start: at(5, 11, 0),
+      end: at(5, 12, 0),
+      employeeName: 'Lina Farouk',
+      department: 'HR',
+      status: CalendarItemStatus.meeting,
+      kind: CalendarEventKind.appointment,
+    ),
+    CalendarEvent(
+      id: 'ce11',
+      title: 'QA regression pass',
+      start: at(-3, 14, 0),
+      end: at(-3, 16, 0),
+      employeeName: 'Omar Hassan',
+      department: 'Engineering',
+      status: CalendarItemStatus.completed,
+      kind: CalendarEventKind.task,
+    ),
+    CalendarEvent(
+      id: 'ce12',
+      title: 'Budget review',
+      start: at(7, 9, 30),
+      end: at(7, 10, 30),
+      employeeName: 'Lina Farouk',
+      department: 'Operations',
+      status: CalendarItemStatus.accepted,
+      kind: CalendarEventKind.meeting,
+    ),
+  ];
+}
